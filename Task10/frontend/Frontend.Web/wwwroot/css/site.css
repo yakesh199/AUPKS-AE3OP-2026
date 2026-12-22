@@ -53,3 +53,6 @@ dd { margin: 0; font-weight: 600; }
     .actions { gap: 10px; }
     .panel { padding: 16px; }
 }
+/* Keep the submit button in place when a field error clears. */
+.panel [data-valmsg-for] { display: block; min-height: 1.5em; font-size: 14px; }
+.panel [data-valmsg-for] + label { margin-top: 4px; }

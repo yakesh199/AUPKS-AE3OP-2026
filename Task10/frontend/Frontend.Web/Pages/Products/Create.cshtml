@@ -5,11 +5,15 @@
 }
 <h1>Create product</h1>
 
-    <form method="post" class="panel">
-        <div asp-validation-summary="ModelOnly" role="alert"></div>
-        <partial name="_ProductFields" for="Input" />
-        <div class="actions">
-            <button type="submit">Create product</button>
-            <a asp-page="./Index">Cancel</a>
-        </div>
-    </form>
+<form method="post" class="panel">
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+    <partial name="_ProductFields" for="Input" />
+    <div class="actions">
+        <button type="submit">Create product</button>
+        <a asp-page="./Index">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
