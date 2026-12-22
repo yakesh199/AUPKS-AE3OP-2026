@@ -1,0 +1,28 @@
+@page "{id:int}"
+@model Frontend.Web.Pages.Products.DetailsModel
+@{
+    ViewData["Title"] = "Product details";
+}
+<h1>Product details</h1>
+@if (Model.ErrorMessage != null)
+{
+    <p role="alert">@Model.ErrorMessage</p>
+    <a asp-page="./Index">Back to products</a>
+}
+else if (Model.Item != null)
+{
+    <section class="panel">
+        <h2>@Model.Item.ProductName</h2>
+        <dl>
+            <dt>Product ID</dt><dd>@Model.Item.ProductID</dd>
+            <dt>Category</dt><dd>@Model.Item.Category</dd>
+            <dt>Unit price</dt><dd>@Model.Item.UnitPrice.ToString("N2")</dd>
+            <dt>Units in stock</dt><dd>@Model.Item.UnitsInStock</dd>
+            <dt>Discontinued</dt><dd>@(Model.Item.Discontinued ? "Yes" : "No")</dd>
+        </dl>
+        <div class="actions">
+            <a class="button" asp-page="./Edit" asp-route-id="@Model.Item.ProductID">Edit</a>
+            <a asp-page="./Index">Back to products</a>
+        </div>
+    </section>
+}

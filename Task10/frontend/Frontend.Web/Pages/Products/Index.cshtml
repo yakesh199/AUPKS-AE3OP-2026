@@ -1,0 +1,61 @@
+@page
+@model Frontend.Web.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Products";
+}
+<div class="heading">
+    <h1>Products</h1>
+    <a class="button" asp-page="./Create">Create product</a>
+</div>
+<form method="get" asp-page="./Index" class="search">
+    <label asp-for="Query">Search by name</label>
+    <div class="actions">
+        <input asp-for="Query" type="search" placeholder="Product name">
+        <button type="submit">Search</button>
+        <a asp-page="./Index">Clear</a>
+    </div>
+</form>
+@if (Model.ErrorMessage != null)
+{
+    <p role="alert">@Model.ErrorMessage</p>
+}
+else if (Model.Items.Count == 0)
+{
+    <p>No products found.</p>
+}
+else
+{
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Unit price</th>
+                    <th>Stock</th>
+                    <th>Discontinued</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var product in Model.Items)
+            {
+                <tr>
+                    <td><strong>@product.ProductName</strong></td>
+                    <td>@product.Category</td>
+                    <td>@product.UnitPrice.ToString("N2")</td>
+                    <td>@product.UnitsInStock</td>
+                    <td>@(product.Discontinued ? "Yes" : "No")</td>
+                    <td>
+                        <div class="actions">
+                            <a asp-page="./Details" asp-route-id="@product.ProductID">Details</a>
+                            <a asp-page="./Edit" asp-route-id="@product.ProductID">Edit</a>
+                            <a class="delete" asp-page="./Delete" asp-route-id="@product.ProductID">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}

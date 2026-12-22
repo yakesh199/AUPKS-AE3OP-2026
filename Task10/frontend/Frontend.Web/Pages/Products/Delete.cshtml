@@ -1,0 +1,28 @@
+@page "{id:int}"
+@model Frontend.Web.Pages.Products.DeleteModel
+@{
+    ViewData["Title"] = "Delete product";
+}
+<h1>Delete product</h1>
+@if (Model.ErrorMessage != null)
+{
+    <p role="alert">@Model.ErrorMessage</p>
+    <a asp-page="./Index">Back to products</a>
+}
+else if (Model.Item != null)
+{
+    <section class="panel">
+        <p>Are you sure you want to delete <strong>@Model.Item.ProductName</strong>? This cannot be undone.</p>
+        <dl>
+            <dt>Product ID</dt><dd>@Model.Item.ProductID</dd>
+            <dt>Category</dt><dd>@Model.Item.Category</dd>
+            <dt>Unit price</dt><dd>@Model.Item.UnitPrice.ToString("N2")</dd>
+            <dt>Units in stock</dt><dd>@Model.Item.UnitsInStock</dd>
+            <dt>Discontinued</dt><dd>@(Model.Item.Discontinued ? "Yes" : "No")</dd>
+        </dl>
+        <form method="post" class="actions">
+            <button class="danger" type="submit">Delete product</button>
+            <a asp-page="./Index">Cancel</a>
+        </form>
+    </section>
+}

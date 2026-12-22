@@ -1,0 +1,22 @@
+@page "{id:int}"
+@model Frontend.Web.Pages.Products.EditModel
+@{
+    ViewData["Title"] = "Edit product";
+}
+<h1>Edit product</h1>
+@if (Model.ErrorMessage != null)
+{
+    <p role="alert">@Model.ErrorMessage</p>
+    <a asp-page="./Index">Back to products</a>
+}
+else
+{
+    <form method="post" class="panel">
+        <div asp-validation-summary="ModelOnly" role="alert"></div>
+        <partial name="_ProductFields" for="Input" />
+        <div class="actions">
+            <button type="submit">Save changes</button>
+            <a asp-page="./Index">Cancel</a>
+        </div>
+    </form>
+}
