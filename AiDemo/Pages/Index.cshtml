@@ -1,0 +1,44 @@
+@page
+@model AiDemo.Pages.IndexModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Demo</title>
+    <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+    <h1>AI Demo</h1>
+    @if (Model.ErrorMessage != null)
+    {
+        <p role="alert">@Model.ErrorMessage</p>
+    }
+    <form method="post">
+        <section>
+            <h2>Image</h2>
+            <label asp-for="Prompt">Describe the image</label>
+            <input asp-for="Prompt" placeholder="A red tram crossing a bridge at sunset">
+            <button asp-page-handler="GenerateImage">Generate image</button>
+            @if (Model.GeneratedImageUrl != null)
+            {
+                <img src="@Model.GeneratedImageUrl" alt="@Model.Prompt">
+            }
+            else
+            {
+                <div class="preview">Image preview</div>
+            }
+        </section>
+        <section>
+            <h2>Text</h2>
+            <label asp-for="TextPrompt">Ask for text</label>
+            <textarea asp-for="TextPrompt" rows="3" placeholder="Write a short poem about Prague"></textarea>
+            <button asp-page-handler="GenerateText">Generate text</button>
+            <label for="answer">Answer</label>
+            <textarea id="answer" rows="9" readonly>@Model.TextAnswer</textarea>
+        </section>
+    </form>
+</main>
+</body>
+</html>

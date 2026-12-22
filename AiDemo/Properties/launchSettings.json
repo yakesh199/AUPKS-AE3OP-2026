@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "AiDemo": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5072",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
